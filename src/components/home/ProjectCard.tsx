@@ -65,13 +65,13 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
             >
               <motion.div
                 layoutId={`image-${project.id}-${id}`}
-                className="w-full h-60 shrink-0 relative overflow-hidden bg-neutral-900"
+                className="w-full aspect-video shrink-0 relative overflow-hidden bg-neutral-900"
               >
                 <img
                   src={project.img}
                   alt={project.name}
                   draggable={false}
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-cover object-top"
                 />
               </motion.div>
 

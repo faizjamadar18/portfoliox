@@ -98,6 +98,8 @@ export const projects: Project[] = [
     longDesc:
       "A hotkey-driven Windows voice assistant for adaptive dictation and autonomous workflows across apps, files, and screen—all on-device.",
     tags: ["Windows", "Voice AI", "Local LLM", "Agent Workflows", "Screen Vision"],
+    github: "https://github.com/faizjamadar18/VoiceDesk",
+    live: "https://voicedeskk.vercel.app",
   },
   {
     id: "waitfeed",
@@ -289,12 +291,7 @@ export const socials: { label: string; href: string; Icon: IconType }[] = [
   { label: "Twitter", href: "https://x.com/faizjamadar18", Icon: SiX },
 ];
 
-export const roles = [
-  "Product Engineer",
-  "Full Stack Developer",
-  "UI Engineer",
-  "Open Source Builder",
-];
+export const roles = ["Product Engineer", "Full Stack Developer", "Open Source Builder"];
 
 export const songs = [
   {
