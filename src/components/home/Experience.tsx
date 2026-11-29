@@ -1,31 +1,55 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ChevronRight } from "lucide-react";
+import { Container } from "@/components/Container";
 import { Section } from "./Section";
 import { experience } from "@/lib/data";
-import { blurReveal, staggerContainer } from "@/lib/animations";
 
 export function Experience() {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenIndex(null);
+    };
+    if (openIndex !== null) {
+      window.addEventListener("keydown", handleKeyDown);
+    }
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [openIndex]);
+
   return (
-    <Section title="Experience">
-      <motion.div variants={staggerContainer(0.08)} className="flex flex-col gap-6 w-full">
+    <Section title="Experience" delay={0.1}>
+      <div className="flex flex-col gap-6 w-full">
         {experience.map((exp, i) => (
-          <ExperienceItem key={exp.company + i} exp={exp} />
+          <Container key={exp.company + i} animation="blur" delay={0.1 + 0.05 * i}>
+            <ExperienceItem
+              exp={exp}
+              isOpen={openIndex === i}
+              onToggle={() => setOpenIndex(openIndex === i ? null : i)}
+            />
+          </Container>
         ))}
-      </motion.div>
+      </div>
     </Section>
   );
 }
 
-function ExperienceItem({ exp }: { exp: (typeof experience)[number] }) {
-  const [isOpen, setIsOpen] = useState(false);
+function ExperienceItem({
+  exp,
+  isOpen,
+  onToggle,
+}: {
+  exp: (typeof experience)[number];
+  isOpen: boolean;
+  onToggle: () => void;
+}) {
   const hasDesc = !!exp.desc;
 
   return (
     <motion.div
-      variants={blurReveal}
       layout
-      onClick={() => hasDesc && setIsOpen(!isOpen)}
+      onClick={() => hasDesc && onToggle()}
       className={`group relative flex flex-col justify-between transition-all duration-300 select-none ${hasDesc ? "cursor-pointer" : "cursor-default"}`}
     >
       <motion.div layout="position" className="flex items-center justify-between w-full">
@@ -52,9 +76,11 @@ function ExperienceItem({ exp }: { exp: (typeof experience)[number] }) {
                 <span className="text-[10px] font-bold text-foreground">{exp.letter}</span>
               ) : null}
             </motion.div>
-            <motion.span layout className="text-sm text-muted-foreground">
-              {exp.company}
-            </motion.span>
+            <div className="flex flex-col">
+              <motion.span layout className="text-sm text-muted-foreground">
+                {exp.company}
+              </motion.span>
+            </div>
           </div>
         </div>
 
@@ -79,7 +105,7 @@ function ExperienceItem({ exp }: { exp: (typeof experience)[number] }) {
             transition={{ duration: 0.3, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <p className="text-sm text-foreground leading-relaxed">{exp.desc}</p>
+            <p className="text-sm text-muted-foreground leading-relaxed">{exp.desc}</p>
           </motion.div>
         )}
       </AnimatePresence>

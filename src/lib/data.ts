@@ -1,4 +1,4 @@
-import { FileText, Mail, Terminal } from "lucide-react";
+import { AudioLines, Cpu, FileText, Mail, ScanEye, Terminal, Workflow } from "lucide-react";
 import {
   SiNextdotjs,
   SiTypescript,
@@ -41,9 +41,10 @@ import {
   SiPandas,
   SiNpm,
 } from "react-icons/si";
-import { FaAws, FaLinkedin } from "react-icons/fa";
+import { FaAws, FaLinkedin, FaWindows } from "react-icons/fa";
 import type { IconType } from "react-icons";
 
+import voicedesk from "@/assets/voicedesk.webp";
 import xpense from "@/assets/Xpense.png";
 import faizbook from "@/assets/faizbook.png";
 import connectify from "@/assets/connectify.png";
@@ -76,7 +77,28 @@ export const experience: ExperienceItemType[] = [
   },
 ];
 
-export const projects = [
+export type Project = {
+  id: string;
+  name: string;
+  desc: string;
+  img: string;
+  longDesc?: string;
+  tags: string[];
+  github?: string;
+  live?: string;
+  video?: string;
+};
+
+export const projects: Project[] = [
+  {
+    id: "voicedesk",
+    name: "VoiceDesk",
+    desc: "An on-device Windows voice assistant for context-aware dictation and autonomous multi-step workflows.",
+    img: voicedesk,
+    longDesc:
+      "A hotkey-driven Windows voice assistant for adaptive dictation and autonomous workflows across apps, files, and screen—all on-device.",
+    tags: ["Windows", "Voice AI", "Local LLM", "Agent Workflows", "Screen Vision"],
+  },
   {
     id: "waitfeed",
     name: "WaitFeed",
@@ -149,8 +171,6 @@ export const projects = [
   },
 ];
 
-export type Project = (typeof projects)[number];
-
 export type Tech = {
   name: string;
   Icon?: IconType;
@@ -209,6 +229,19 @@ const tagIcons: Record<string, Tech> = {
   jwt: { name: "JWT", Icon: SiJsonwebtokens, color: "#000000" },
   cli: { name: "CLI", Icon: Terminal as unknown as IconType, color: "#ffffff" },
   npm: { name: "npm", Icon: SiNpm, color: "#CB3837" },
+  windows: { name: "Windows", Icon: FaWindows, color: "#0078D4" },
+  "voice ai": { name: "Voice AI", Icon: AudioLines as unknown as IconType, color: "#ffffff" },
+  "local llm": { name: "Local LLM", Icon: Cpu as unknown as IconType, color: "#ffffff" },
+  "agent workflows": {
+    name: "Agent Workflows",
+    Icon: Workflow as unknown as IconType,
+    color: "#ffffff",
+  },
+  "screen vision": {
+    name: "Screen Vision",
+    Icon: ScanEye as unknown as IconType,
+    color: "#ffffff",
+  },
 };
 
 /** Match a project tag to its tech entry: override map first, then techStack (exact/prefix). */

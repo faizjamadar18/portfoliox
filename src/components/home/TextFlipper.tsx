@@ -1,46 +1,66 @@
-import { motion, AnimatePresence } from "motion/react";
-import { useEffect, useState, useCallback } from "react";
+import { motion } from "motion/react";
+import { useEffect, useId, useRef, useState } from "react";
 import { roles } from "@/lib/data";
 
-export function TextFlipper() {
+export function TextFlipper({
+  words = roles,
+  interval = 3000,
+  animationDuration = 700,
+}: {
+  words?: string[];
+  interval?: number;
+  animationDuration?: number;
+}) {
+  const id = useId();
   const [index, setIndex] = useState(0);
-
-  const advance = useCallback(() => {
-    setIndex((prev) => (prev + 1) % roles.length);
-  }, []);
+  const [width, setWidth] = useState(100);
+  const textRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const id = setInterval(advance, 3000);
-    return () => clearInterval(id);
-  }, [advance]);
+    if (textRef.current) {
+      setWidth(textRef.current.scrollWidth + 30);
+    }
+  }, [index]);
 
-  const currentRole = roles[index];
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setIndex((prev) => (prev + 1) % words.length);
+    }, interval);
+    return () => clearInterval(timer);
+  }, [words, interval]);
+
+  const currentRole = words[index];
 
   return (
-    <div className="text-sm lg:text-base text-muted-foreground flex items-center h-6 overflow-hidden">
-      <AnimatePresence mode="wait">
-        <motion.p
-          key={currentRole}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0, filter: "blur(6px)", transition: { duration: 0.2 } }}
-          className="relative inline-block whitespace-nowrap"
+    <div className="text-sm lg:text-base text-muted-foreground flex items-center h-6">
+      <motion.p
+        key={currentRole}
+        layout
+        layoutId={`words-here-${id}`}
+        animate={{ width }}
+        transition={{ duration: animationDuration / 2000 }}
+        className="relative inline-block whitespace-nowrap"
+      >
+        <motion.span
+          ref={textRef}
+          layoutId={`word-div-${currentRole}-${id}`}
+          transition={{ duration: animationDuration / 1000, ease: "easeInOut" }}
+          className="inline-block"
         >
-          <span className="inline-block">
-            {currentRole.split("").map((char, i) => (
+          <motion.span className="inline-block">
+            {currentRole.split("").map((letter, i) => (
               <motion.span
-                key={`${char}-${i}`}
-                initial={{ opacity: 0, filter: "blur(10px)", y: 4 }}
-                animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-                transition={{ delay: 0.02 * i, duration: 0.25 }}
-                className="inline-block"
+                key={i}
+                initial={{ opacity: 0, filter: "blur(10px)" }}
+                animate={{ opacity: 1, filter: "blur(0px)" }}
+                transition={{ delay: 0.02 * i }}
               >
-                {char === " " ? "\u00A0" : char}
+                {letter === " " ? "\u00A0" : letter}
               </motion.span>
             ))}
-          </span>
-        </motion.p>
-      </AnimatePresence>
+          </motion.span>
+        </motion.span>
+      </motion.p>
     </div>
   );
 }

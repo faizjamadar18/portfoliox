@@ -1,14 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { SiGithub, SiYoutube } from "react-icons/si";
 import { FiExternalLink } from "react-icons/fi";
+import { Container } from "@/components/Container";
 import { Project, getTagVisual, iconColorForDark } from "@/lib/data";
-import { blurReveal } from "@/lib/animations";
-
-/** Spring shared by the card → modal morph (same physics as the original design). */
-const springTransition = { type: "spring" as const, stiffness: 200, damping: 28 };
 
 export function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
+  const id = useId();
   const [isOpen, setIsOpen] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
 
@@ -39,73 +37,34 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
     };
   }, [isOpen]);
 
+  const stopPropagation = (e: React.MouseEvent) => {
+    e.stopPropagation();
+  };
+
   return (
     <>
-      {/* Collapsed card — the card, thumbnail and description carry shared
-          layoutIds with the dialog below, so clicking one makes the dialog
-          grow smoothly out of this card instead of fading in from nowhere. */}
-      <motion.div
-        variants={blurReveal}
-        layoutId={`project-card-${project.id}`}
-        transition={springTransition}
-        style={{ borderRadius: 12 }}
-        onClick={() => setIsOpen(true)}
-        className="group flex flex-row items-center justify-between gap-3 lg:gap-4 w-full cursor-pointer transition-colors"
-      >
-        <motion.div
-          layoutId={`project-image-${project.id}`}
-          transition={springTransition}
-          className="h-14 w-auto lg:h-auto lg:w-32 aspect-video shrink-0 relative overflow-hidden rounded-sm border border-foreground/10 bg-neutral-100 dark:bg-neutral-900"
-        >
-          <img
-            src={project.img}
-            alt={project.name}
-            loading="lazy"
-            draggable={false}
-            className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-          />
-        </motion.div>
-        <div className="flex flex-col lg:gap-1 w-full min-w-0">
-          <h4 className="text-base leading-snug lg:leading-normal font-semibold text-neutral-800 dark:text-neutral-200 group-hover:text-black dark:group-hover:text-white transition-colors">
-            {project.name}
-          </h4>
-          <motion.p
-            layoutId={`project-desc-${project.id}`}
-            transition={springTransition}
-            className="text-sm text-muted-foreground line-clamp-2 lg:leading-snug"
-          >
-            {project.desc}
-          </motion.p>
-        </div>
-      </motion.div>
-
-      {/* Expanded modal — morphs out of the card, then its pieces settle in one by one. */}
       <AnimatePresence>
         {isOpen && (
-          <div className="fixed inset-0 z-100 flex items-center justify-center p-4">
-            {/* Backdrop */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm"
-              onClick={() => setIsOpen(false)}
-            />
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/50 h-full w-full z-100 backdrop-blur-sm"
+            onClick={() => setIsOpen(false)}
+          />
+        )}
+      </AnimatePresence>
 
-            {/* Dialog — same layoutIds as the collapsed card above */}
+      <AnimatePresence>
+        {isOpen ? (
+          <div className="fixed inset-0 grid place-items-center z-101 pointer-events-none">
             <motion.div
               ref={modalRef}
-              layoutId={`project-card-${project.id}`}
-              transition={springTransition}
-              style={{ borderRadius: 12 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-11/12 md:max-w-md h-fit max-h-[90%] flex flex-col bg-background overflow-hidden ring-1 ring-white/10 ring-inset shadow-2xl z-101"
+              layoutId={`card-${project.id}-${id}`}
+              className="w-full max-w-11/12 md:max-w-md h-fit max-h-[90%] flex flex-col bg-background rounded-xl overflow-hidden ring-1 ring-white/10 ring-inset shadow-xl pointer-events-auto"
             >
-              {/* Hero image morphs from the small thumbnail to full-width */}
               <motion.div
-                layoutId={`project-image-${project.id}`}
-                transition={springTransition}
+                layoutId={`image-${project.id}-${id}`}
                 className="w-full h-60 shrink-0 relative overflow-hidden bg-neutral-900"
               >
                 <img
@@ -114,53 +73,18 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
                   draggable={false}
                   className="w-full h-full object-cover object-center"
                 />
-                {/* Close Button */}
-                <motion.button
-                  type="button"
-                  onClick={() => setIsOpen(false)}
-                  aria-label="Close dialog"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ delay: 0.3, duration: 0.2 }}
-                  className="absolute top-3 right-3 z-10 size-7 rounded-full bg-black/60 text-white/80 hover:text-white hover:bg-black/80 flex items-center justify-center backdrop-blur-md transition cursor-pointer"
-                >
-                  <svg
-                    className="size-4"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                  </svg>
-                </motion.button>
               </motion.div>
 
               <div className="flex flex-col p-4 overflow-y-auto">
                 <div className="flex justify-between gap-2">
                   <div className="flex flex-col w-full gap-4">
-                    {/* Piece 1 — title slides in */}
                     <motion.h3
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 8 }}
-                      transition={{ delay: 0.1, duration: 0.25 }}
+                      layoutId={`title-${project.id}-${id}`}
                       className="text-2xl text-foreground font-semibold leading-none"
                     >
                       {project.name}
                     </motion.h3>
-                    {/* Piece 2 — tags follow */}
-                    <motion.div
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 6 }}
-                      transition={{ delay: 0.15, duration: 0.3 }}
-                      className="flex items-center gap-2 flex-wrap"
-                    >
+                    <div className="flex items-center gap-2 flex-wrap">
                       {project.tags.map((tag) => {
                         const tech = getTagVisual(tag);
                         return (
@@ -188,81 +112,109 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
                           </span>
                         );
                       })}
-                    </motion.div>
+                    </div>
                   </div>
 
-                  {/* Piece 3 — action buttons last */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 6 }}
-                    transition={{ delay: 0.2, duration: 0.3 }}
-                    className="flex items-start gap-2 shrink-0"
-                  >
-                    {project.github && (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        <button
-                          type="button"
-                          aria-label="GitHub"
-                          className="inline-flex items-center justify-center size-8 rounded-md bg-muted dark:bg-muted/60 text-foreground hover:text-foreground shadow-[inset_0_0_0_1px_#ffffff14,inset_0_1px_#fff3] hover:bg-muted squircle transition active:scale-95 cursor-pointer"
+                  {(project.github || project.live || project.video) && (
+                    <div className="flex items-start gap-2 shrink-0">
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={stopPropagation}
                         >
-                          <SiGithub className="size-4" />
-                        </button>
-                      </a>
-                    )}
-                    {project.live && (
-                      <a
-                        href={project.live}
-                        target="_blank"
-                        rel="noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        <button
-                          type="button"
-                          aria-label="Live Demo"
-                          className="inline-flex items-center justify-center size-8 rounded-md bg-muted dark:bg-muted/60 text-foreground hover:text-foreground shadow-[inset_0_0_0_1px_#ffffff14,inset_0_1px_#fff3] hover:bg-muted squircle transition active:scale-95 cursor-pointer"
+                          <button
+                            type="button"
+                            aria-label="GitHub"
+                            className="inline-flex items-center justify-center size-8 rounded-md bg-muted dark:bg-muted/60 text-foreground hover:text-foreground shadow-[inset_0_0_0_1px_#ffffff14,inset_0_1px_#fff3] hover:bg-muted squircle transition active:scale-95 cursor-pointer"
+                          >
+                            <SiGithub className="size-4" />
+                          </button>
+                        </a>
+                      )}
+                      {project.live && (
+                        <a
+                          href={project.live}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={stopPropagation}
                         >
-                          <FiExternalLink className="size-4" />
-                        </button>
-                      </a>
-                    )}
-                    {"video" in project && project.video && (
-                      <a
-                        href={project.video}
-                        target="_blank"
-                        rel="noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        <button
-                          type="button"
-                          aria-label="YouTube Video"
-                          className="inline-flex items-center justify-center size-8 rounded-md bg-muted dark:bg-muted/60 text-foreground hover:text-foreground shadow-[inset_0_0_0_1px_#ffffff14,inset_0_1px_#fff3] hover:bg-muted squircle transition active:scale-95 cursor-pointer"
+                          <button
+                            type="button"
+                            aria-label="Live Demo"
+                            className="inline-flex items-center justify-center size-8 rounded-md bg-muted dark:bg-muted/60 text-foreground hover:text-foreground shadow-[inset_0_0_0_1px_#ffffff14,inset_0_1px_#fff3] hover:bg-muted squircle transition active:scale-95 cursor-pointer"
+                          >
+                            <FiExternalLink className="size-4" />
+                          </button>
+                        </a>
+                      )}
+                      {project.video && (
+                        <a
+                          href={project.video}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={stopPropagation}
                         >
-                          <SiYoutube className="size-4" />
-                        </button>
-                      </a>
-                    )}
-                  </motion.div>
+                          <button
+                            type="button"
+                            aria-label="YouTube Video"
+                            className="inline-flex items-center justify-center size-8 rounded-md bg-muted dark:bg-muted/60 text-foreground hover:text-foreground shadow-[inset_0_0_0_1px_#ffffff14,inset_0_1px_#fff3] hover:bg-muted squircle transition active:scale-95 cursor-pointer"
+                          >
+                            <SiYoutube className="size-4" />
+                          </button>
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
 
-                {/* Description rides the same shared layout as the card's line-clamped copy */}
-                <motion.p
-                  layoutId={`project-desc-${project.id}`}
-                  transition={springTransition}
+                <motion.div
+                  layoutId={`description-${project.id}-${id}`}
                   className="text-muted-foreground text-sm mt-4 leading-relaxed"
                 >
                   {project.longDesc || project.desc}
-                </motion.p>
+                </motion.div>
               </div>
             </motion.div>
           </div>
-        )}
+        ) : null}
       </AnimatePresence>
+
+      <Container className="w-full" animation="blur" delay={0.1 + 0.05 * index}>
+        <motion.div
+          layoutId={`card-${project.id}-${id}`}
+          onClick={() => setIsOpen(true)}
+          className="group flex flex-row md:flex-row items-center justify-between gap-3 lg:gap-4 w-full cursor-pointer transition-colors duration-300"
+        >
+          <motion.div
+            layoutId={`image-${project.id}-${id}`}
+            className="h-14 w-auto lg:h-auto lg:w-32 aspect-video shrink-0 relative overflow-hidden rounded-sm border border-foreground/10 bg-neutral-100 dark:bg-neutral-900"
+          >
+            <img
+              src={project.img}
+              alt={project.name}
+              loading="lazy"
+              draggable={false}
+              className="w-full h-full object-cover object-top transition-transform duration-500"
+            />
+          </motion.div>
+          <div className="flex flex-col lg:gap-1 w-full min-w-0">
+            <motion.h4
+              layoutId={`title-${project.id}-${id}`}
+              className="text-base leading-snug lg:leading-normal font-semibold text-neutral-800 dark:text-neutral-200 group-hover:text-black dark:group-hover:text-white transition-colors"
+            >
+              {project.name}
+            </motion.h4>
+            <motion.p
+              layoutId={`description-${project.id}-${id}`}
+              className="text-sm text-muted-foreground line-clamp-2 lg:leading-snug"
+            >
+              {project.desc}
+            </motion.p>
+          </div>
+        </motion.div>
+      </Container>
     </>
   );
 }
