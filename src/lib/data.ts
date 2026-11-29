@@ -73,7 +73,7 @@ export const experience: ExperienceItemType[] = [
     company: "ModelSuite.ai",
     dates: "May 2026 - Aug 2026",
     logo: modelsuite,
-    desc: "Contributed to a modular HCM and resource planning platform, building production-ready interfaces and optimizing APIs, caching, and AI-powered workflows to improve system performance and automation.",
+    desc: "Founding Engineer contributing to Organisational workflow across product infra, backend architecture, and data pipelines, while building automation systems for multi-device social media campaign engagement and community interaction",
   },
 ];
 
