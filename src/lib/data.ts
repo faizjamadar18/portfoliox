@@ -51,7 +51,7 @@ import connectify from "@/assets/connectify.png";
 import attendx from "@/assets/Attendx.png";
 import quello from "@/assets/Quello.png";
 import modelsuite from "@/assets/modelsuite.png";
-import waitfeed from "@/assets/waitfeed.png";
+import waitfeed from "@/assets/waitfeed.webp";
 
 import qdrantIcon from "@/assets/icons/qdrant.svg";
 import convexIcon from "@/assets/icons/convex.svg";
