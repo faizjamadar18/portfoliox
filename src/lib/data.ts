@@ -302,11 +302,14 @@ export function iconColorForDark(color: string): string {
   return luminance < 0.22 ? "#ECECEC" : color;
 }
 
+/** Static file served from `public/` — drop the PDF at `public/resume.pdf`. */
+export const resumeUrl = "/resume.pdf";
+
 export const socials: { label: string; href: string; Icon: IconType }[] = [
   { label: "GitHub", href: "https://github.com/faizjamadar18", Icon: SiGithub },
   {
     label: "Resume",
-    href: "",
+    href: resumeUrl,
     Icon: FileText as unknown as IconType,
   },
   {
