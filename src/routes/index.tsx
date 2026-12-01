@@ -95,13 +95,13 @@ function Index() {
             <div className="w-full relative mt-8">
               <Container animation="fade" delay={0.4}>
                 <div className="flex flex-col items-start justify-center w-full space-y-4">
-                  <p className="text-base md:text-base text-muted-foreground text-justify hyphens-auto leading-relaxed">
+                  <p className="text-base md:text-base text-muted-foreground text-justify leading-relaxed">
                     I'm a <span className="text-foreground">software developer</span> building
                     products that bring <span className="text-foreground">engineering</span> and{" "}
                     <span className="text-foreground">AI</span> together. I focus on{" "}
                     <span className="text-foreground">shipping software people actually use</span>.
                   </p>
-                  <p className="text-base md:text-base text-muted-foreground text-justify hyphens-auto leading-relaxed">
+                  <p className="text-base md:text-base text-muted-foreground text-justify leading-relaxed">
                     Most of my work revolves around{" "}
                     <span className="text-foreground">agent workflows</span> —{" "}
                     <span className="text-foreground">harnesses</span>,{" "}
@@ -109,7 +109,7 @@ function Index() {
                     <span className="text-foreground">tool orchestration</span>, and{" "}
                     <span className="text-foreground">runtime execution</span>.
                   </p>
-                  <p className="text-base md:text-base text-muted-foreground text-justify hyphens-auto leading-relaxed">
+                  <p className="text-base md:text-base text-muted-foreground text-justify leading-relaxed">
                     Open to <span className="text-foreground">full-time roles</span>,{" "}
                     <span className="text-foreground">internships</span>, and{" "}
                     <span className="text-foreground">collaborations</span>.
