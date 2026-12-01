@@ -195,9 +195,9 @@ export type Tech = {
  */
 export const techStack: Tech[] = [
   // Languages
-  { name: "JavaScript", Icon: SiJavascript, color: "#F7DF1E" },
   { name: "TypeScript", Icon: SiTypescript, color: "#3178C6" },
   { name: "Python", Icon: SiPython, color: "#3776AB" },
+  { name: "JavaScript", Icon: SiJavascript, color: "#F7DF1E" },
 
   // Frontend
   { name: "React", Icon: SiReact, color: "#61DAFB" },
