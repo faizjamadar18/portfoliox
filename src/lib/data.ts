@@ -15,7 +15,6 @@ import {
   SiSupabase,
   SiPrisma,
   SiOpenai,
-  SiAnthropic,
   SiGooglegemini,
   SiDocker,
   SiVercel,
@@ -42,6 +41,8 @@ import {
 } from "react-icons/si";
 import { FaAws, FaLinkedin, FaWindows } from "react-icons/fa";
 import type { IconType } from "react-icons";
+
+import { ClaudeMark } from "@/components/icons/ClaudeMark";
 
 import voicedesk from "@/assets/voicedesk.webp";
 import xpense from "@/assets/Xpense.png";
@@ -221,7 +222,7 @@ export const techStack: Tech[] = [
   { name: "GCP", Icon: SiGooglecloud, color: "#4285F4" },
   { name: "Docker", Icon: SiDocker, color: "#2496ED" },
   { name: "OpenAI", Icon: SiOpenai, color: "#ffffff" },
-  { name: "Anthropic", Icon: SiAnthropic, color: "#D97757" },
+  { name: "Anthropic", Icon: ClaudeMark, color: "#D97757" },
 
   // Kept only so project tags can resolve their icons — not shown in the list.
   { name: "Flask", Icon: SiFlask, color: "#ffffff", hidden: true },
