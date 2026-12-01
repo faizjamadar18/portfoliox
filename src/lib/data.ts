@@ -1,4 +1,4 @@
-import { AudioLines, Cpu, FileText, Mail, ScanEye, Terminal, Workflow } from "lucide-react";
+import { AudioLines, Cable, Cpu, FileText, Mail, ScanEye, Terminal, Workflow } from "lucide-react";
 import {
   SiNextdotjs,
   SiTypescript,
@@ -32,6 +32,7 @@ import {
   SiLangchain,
   SiJsonwebtokens,
   SiWebrtc,
+  SiRedis,
   SiJavascript,
   SiMysql,
   SiExpress,
@@ -208,15 +209,19 @@ export const techStack: Tech[] = [
   { name: "Node.js", Icon: SiNodedotjs, color: "#5FA04E" },
   { name: "Express", Icon: SiExpress, color: "#ffffff" },
   { name: "FastAPI", Icon: SiFastapi, color: "#009688" },
+  { name: "WebSockets", Icon: Cable as unknown as IconType, color: "#ffffff" },
 
   // Databases & data layer
   { name: "PostgreSQL", Icon: SiPostgresql, color: "#4169E1" },
   { name: "MongoDB", Icon: SiMongodb, color: "#47A248" },
   { name: "MySQL", Icon: SiMysql, color: "#4479A1" },
+  { name: "Redis", Icon: SiRedis, color: "#FF4438" },
   { name: "Supabase", Icon: SiSupabase, color: "#3FCF8E" },
   { name: "Prisma", Icon: SiPrisma, color: "#ffffff" },
 
-  // Tooling & AI
+  // Cloud, DevOps & AI
+  { name: "AWS", Icon: FaAws, color: "#FF9900" },
+  { name: "GCP", Icon: SiGooglecloud, color: "#4285F4" },
   { name: "Docker", Icon: SiDocker, color: "#2496ED" },
   { name: "OpenAI", Icon: SiOpenai, color: "#ffffff" },
 
