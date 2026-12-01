@@ -2,7 +2,6 @@ import { AudioLines, Cable, Cpu, FileText, Mail, ScanEye, Terminal, Workflow } f
 import {
   SiNextdotjs,
   SiTypescript,
-  SiTailwindcss,
   SiFramer,
   SiGreensock,
   SiReactquery,
@@ -202,6 +201,7 @@ export const techStack: Tech[] = [
   // Frontend
   { name: "React", Icon: SiReact, color: "#61DAFB" },
   { name: "Next.js", Icon: SiNextdotjs, color: "#ffffff" },
+  { name: "Motion", Icon: SiFramer, color: "#ffffff" },
 
   // Backend & APIs
   { name: "Node.js", Icon: SiNodedotjs, color: "#5FA04E" },
@@ -223,10 +223,6 @@ export const techStack: Tech[] = [
   { name: "Kubernetes", Icon: SiKubernetes, color: "#326CE5" },
   { name: "OpenAI", Icon: SiOpenai, color: "#ffffff" },
   { name: "Anthropic", Icon: ClaudeMark, color: "#D97757" },
-
-  // Styling & animation
-  { name: "Tailwind", Icon: SiTailwindcss, color: "#06B6D4" },
-  { name: "Motion", Icon: SiFramer, color: "#ffffff" },
 
   // Kept only so project tags can resolve their icons — not shown in the list.
   { name: "Flask", Icon: SiFlask, color: "#ffffff", hidden: true },
