@@ -15,6 +15,7 @@ import {
   SiSupabase,
   SiPrisma,
   SiOpenai,
+  SiAnthropic,
   SiGooglegemini,
   SiDocker,
   SiVercel,
@@ -220,6 +221,7 @@ export const techStack: Tech[] = [
   { name: "GCP", Icon: SiGooglecloud, color: "#4285F4" },
   { name: "Docker", Icon: SiDocker, color: "#2496ED" },
   { name: "OpenAI", Icon: SiOpenai, color: "#ffffff" },
+  { name: "Anthropic", Icon: SiAnthropic, color: "#D97757" },
 
   // Kept only so project tags can resolve their icons — not shown in the list.
   { name: "Flask", Icon: SiFlask, color: "#ffffff", hidden: true },
