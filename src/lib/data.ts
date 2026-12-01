@@ -33,7 +33,6 @@ import {
   SiJsonwebtokens,
   SiWebrtc,
   SiRedis,
-  SiMysql,
   SiExpress,
   SiPytorch,
   SiNumpy,
@@ -212,7 +211,6 @@ export const techStack: Tech[] = [
   // Databases & data layer
   { name: "PostgreSQL", Icon: SiPostgresql, color: "#4169E1" },
   { name: "MongoDB", Icon: SiMongodb, color: "#47A248" },
-  { name: "MySQL", Icon: SiMysql, color: "#4479A1" },
   { name: "Redis", Icon: SiRedis, color: "#FF4438" },
   { name: "Supabase", Icon: SiSupabase, color: "#3FCF8E" },
   { name: "Prisma", Icon: SiPrisma, color: "#ffffff" },
