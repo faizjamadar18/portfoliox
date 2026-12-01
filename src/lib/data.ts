@@ -221,7 +221,6 @@ export const techStack: Tech[] = [
   { name: "GCP", Icon: SiGooglecloud, color: "#4285F4" },
   { name: "Docker", Icon: SiDocker, color: "#2496ED" },
   { name: "Kubernetes", Icon: SiKubernetes, color: "#326CE5" },
-  { name: "OpenAI", Icon: SiOpenai, color: "#ffffff" },
   { name: "Claude Code", Icon: ClaudeMark, color: "#D97757" },
   { name: "Codex", Icon: SiOpenai, color: "#ffffff" },
 
