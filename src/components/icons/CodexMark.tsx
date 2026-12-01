@@ -16,9 +16,17 @@ const PROMPT =
 export const CodexMark = ((props: SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false" {...props}>
     <defs>
-      <linearGradient id="codex-mark-gradient" x1="8" y1="1" x2="14" y2="23" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stopColor="#9B8CFF" />
-        <stop offset="1" stopColor="#4B4BF0" />
+      <linearGradient
+        id="codex-mark-gradient"
+        x1="9"
+        y1="1"
+        x2="15"
+        y2="23"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop offset="0" stopColor="#ACA8F5" />
+        <stop offset="0.45" stopColor="#8F9CF7" />
+        <stop offset="1" stopColor="#6E86F3" />
       </linearGradient>
     </defs>
     <path d={BLOOM} fill="url(#codex-mark-gradient)" />
