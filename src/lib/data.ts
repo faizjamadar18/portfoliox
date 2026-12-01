@@ -32,7 +32,6 @@ import {
   SiLangchain,
   SiJsonwebtokens,
   SiWebrtc,
-  SiCplusplus,
   SiJavascript,
   SiMysql,
   SiExpress,
@@ -198,7 +197,6 @@ export const techStack: Tech[] = [
   { name: "JavaScript", Icon: SiJavascript, color: "#F7DF1E" },
   { name: "TypeScript", Icon: SiTypescript, color: "#3178C6" },
   { name: "Python", Icon: SiPython, color: "#3776AB" },
-  { name: "C++", Icon: SiCplusplus, color: "#00599C" },
 
   // Frontend
   { name: "React", Icon: SiReact, color: "#61DAFB" },
