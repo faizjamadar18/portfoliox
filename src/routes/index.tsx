@@ -170,8 +170,8 @@ function Index() {
             </Container>
           </Section>
 
-          {/* Tech Stack */}
-          <Section title="Tech Stack" delay={0.1}>
+          {/* Building With */}
+          <Section title="Building With" delay={0.1}>
             <div className="flex flex-col gap-4 w-full">
               <motion.div
                 variants={techContainerVariants}

@@ -183,7 +183,7 @@ export type Tech = {
   letterBg?: string;
   /**
    * Keep this entry so project tags can still resolve their icon, but omit it
-   * from the Tech Stack list shown on the home page.
+   * from the Building With list shown on the home page.
    */
   hidden?: boolean;
 };
@@ -222,7 +222,8 @@ export const techStack: Tech[] = [
   { name: "Docker", Icon: SiDocker, color: "#2496ED" },
   { name: "Kubernetes", Icon: SiKubernetes, color: "#326CE5" },
   { name: "OpenAI", Icon: SiOpenai, color: "#ffffff" },
-  { name: "Anthropic", Icon: ClaudeMark, color: "#D97757" },
+  { name: "Claude Code", Icon: ClaudeMark, color: "#D97757" },
+  { name: "Codex", Icon: SiOpenai, color: "#ffffff" },
 
   // Kept only so project tags can resolve their icons — not shown in the list.
   { name: "Flask", Icon: SiFlask, color: "#ffffff", hidden: true },
