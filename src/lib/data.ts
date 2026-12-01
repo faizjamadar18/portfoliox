@@ -13,7 +13,6 @@ import {
   SiMongodb,
   SiSupabase,
   SiPrisma,
-  SiOpenai,
   SiGooglegemini,
   SiDocker,
   SiKubernetes,
@@ -43,6 +42,7 @@ import { FaAws, FaLinkedin, FaWindows } from "react-icons/fa";
 import type { IconType } from "react-icons";
 
 import { ClaudeMark } from "@/components/icons/ClaudeMark";
+import { CodexMark } from "@/components/icons/CodexMark";
 
 import voicedesk from "@/assets/voicedesk.webp";
 import xpense from "@/assets/Xpense.png";
@@ -222,7 +222,7 @@ export const techStack: Tech[] = [
   { name: "Docker", Icon: SiDocker, color: "#2496ED" },
   { name: "Kubernetes", Icon: SiKubernetes, color: "#326CE5" },
   { name: "Claude Code", Icon: ClaudeMark, color: "#D97757" },
-  { name: "Codex", Icon: SiOpenai, color: "#ffffff" },
+  { name: "Codex", Icon: CodexMark, color: "#ffffff" },
 
   // Kept only so project tags can resolve their icons — not shown in the list.
   { name: "Flask", Icon: SiFlask, color: "#ffffff", hidden: true },
