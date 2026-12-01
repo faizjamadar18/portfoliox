@@ -181,6 +181,11 @@ export type Tech = {
   color?: string;
   letter?: string;
   letterBg?: string;
+  /**
+   * Keep this entry so project tags can still resolve their icon, but omit it
+   * from the Tech Stack list shown on the home page.
+   */
+  hidden?: boolean;
 };
 
 export const techStack: Tech[] = [
@@ -192,28 +197,28 @@ export const techStack: Tech[] = [
   { name: "Node.js", Icon: SiNodedotjs, color: "#5FA04E" },
   { name: "Python", Icon: SiPython, color: "#3776AB" },
   { name: "FastAPI", Icon: SiFastapi, color: "#009688" },
-  { name: "Flask", Icon: SiFlask, color: "#ffffff" },
+  { name: "Flask", Icon: SiFlask, color: "#ffffff", hidden: true },
   { name: "PostgreSQL", Icon: SiPostgresql, color: "#4169E1" },
   { name: "MongoDB", Icon: SiMongodb, color: "#47A248" },
   { name: "Supabase", Icon: SiSupabase, color: "#3FCF8E" },
   { name: "Prisma", Icon: SiPrisma, color: "#ffffff" },
   { name: "OpenAI", Icon: SiOpenai, color: "#ffffff" },
-  { name: "Gemini", Icon: SiGooglegemini, color: "#8E75B2" },
+  { name: "Gemini", Icon: SiGooglegemini, color: "#8E75B2", hidden: true },
   { name: "Docker", Icon: SiDocker, color: "#2496ED" },
-  { name: "Vercel", Icon: SiVercel, color: "#ffffff" },
+  { name: "Vercel", Icon: SiVercel, color: "#ffffff", hidden: true },
   { name: "C++", Icon: SiCplusplus, color: "#00599C" },
   { name: "JavaScript", Icon: SiJavascript, color: "#F7DF1E" },
-  { name: "SQL", letter: "SQL", letterBg: "#6B7280" },
+  { name: "SQL", letter: "SQL", letterBg: "#6B7280", hidden: true },
   { name: "MySQL", Icon: SiMysql, color: "#4479A1" },
   { name: "Express", Icon: SiExpress, color: "#ffffff" },
-  { name: "PyTorch", Icon: SiPytorch, color: "#EE4C2C" },
-  { name: "LangChain", Icon: SiLangchain, color: "#1C3C3C" },
-  { name: "NumPy", Icon: SiNumpy, color: "#013243" },
-  { name: "Pandas", Icon: SiPandas, color: "#150458" },
-  { name: "RAG", letter: "R", letterBg: "#6B7280" },
-  { name: "Scikit-learn", Icon: SiScikitlearn, color: "#F7931E" },
-  { name: "Socket.IO", Icon: SiSocketdotio, color: "#ffffff" },
-  { name: "WebRTC", Icon: SiWebrtc, color: "#333333" },
+  { name: "PyTorch", Icon: SiPytorch, color: "#EE4C2C", hidden: true },
+  { name: "LangChain", Icon: SiLangchain, color: "#1C3C3C", hidden: true },
+  { name: "NumPy", Icon: SiNumpy, color: "#013243", hidden: true },
+  { name: "Pandas", Icon: SiPandas, color: "#150458", hidden: true },
+  { name: "RAG", letter: "R", letterBg: "#6B7280", hidden: true },
+  { name: "Scikit-learn", Icon: SiScikitlearn, color: "#F7931E", hidden: true },
+  { name: "Socket.IO", Icon: SiSocketdotio, color: "#ffffff", hidden: true },
+  { name: "WebRTC", Icon: SiWebrtc, color: "#333333", hidden: true },
 ];
 
 /**

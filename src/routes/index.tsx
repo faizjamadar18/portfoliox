@@ -180,23 +180,25 @@ function Index() {
                 viewport={{ once: true }}
                 className="flex flex-wrap gap-2.5"
               >
-                {techStack.map((t) => (
-                  <motion.div key={t.name} variants={techItemVariants}>
-                    <div className="font-semibold select-none squircle bg-muted dark:bg-muted/60 shadow-[inset_0_0_0_1px_#ffffff14,inset_0_1px_#fff2] hover:bg-muted/80 h-7.5 justify-center px-3 rounded-md flex items-center text-[13px] text-foreground/80 hover:text-foreground transition-colors cursor-pointer">
-                      {t.Icon ? (
-                        <t.Icon
-                          className="size-3.5 mr-1.5 object-contain shrink-0"
-                          style={{ color: t.color }}
-                        />
-                      ) : (
-                        <span className="size-3.5 mr-1.5 inline-flex items-center justify-center text-[10px] font-bold">
-                          {t.letter}
-                        </span>
-                      )}
-                      {t.name}
-                    </div>
-                  </motion.div>
-                ))}
+                {techStack
+                  .filter((t) => !t.hidden)
+                  .map((t) => (
+                    <motion.div key={t.name} variants={techItemVariants}>
+                      <div className="font-semibold select-none squircle bg-muted dark:bg-muted/60 shadow-[inset_0_0_0_1px_#ffffff14,inset_0_1px_#fff2] hover:bg-muted/80 h-7.5 justify-center px-3 rounded-md flex items-center text-[13px] text-foreground/80 hover:text-foreground transition-colors cursor-pointer">
+                        {t.Icon ? (
+                          <t.Icon
+                            className="size-3.5 mr-1.5 object-contain shrink-0"
+                            style={{ color: t.color }}
+                          />
+                        ) : (
+                          <span className="size-3.5 mr-1.5 inline-flex items-center justify-center text-[10px] font-bold">
+                            {t.letter}
+                          </span>
+                        )}
+                        {t.name}
+                      </div>
+                    </motion.div>
+                  ))}
               </motion.div>
             </div>
           </Section>
