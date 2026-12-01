@@ -17,6 +17,7 @@ import {
   SiOpenai,
   SiGooglegemini,
   SiDocker,
+  SiKubernetes,
   SiVercel,
   SiCloudflare,
   SiGooglecloud,
@@ -221,6 +222,7 @@ export const techStack: Tech[] = [
   { name: "AWS", Icon: FaAws, color: "#FF9900" },
   { name: "GCP", Icon: SiGooglecloud, color: "#4285F4" },
   { name: "Docker", Icon: SiDocker, color: "#2496ED" },
+  { name: "Kubernetes", Icon: SiKubernetes, color: "#326CE5" },
   { name: "OpenAI", Icon: SiOpenai, color: "#ffffff" },
   { name: "Anthropic", Icon: ClaudeMark, color: "#D97757" },
 
