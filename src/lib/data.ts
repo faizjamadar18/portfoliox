@@ -189,29 +189,38 @@ export type Tech = {
 };
 
 /**
- * Ordered by industry adoption, most-used first: languages and runtimes, then
- * the frameworks and libraries built on them, then data stores, then the
- * tooling and AI APIs around them.
+ * Grouped by category, and ordered by industry adoption (most-used first)
+ * inside each group. Categories run: languages → frontend → backend →
+ * databases → tooling & AI, so related chips sit next to each other.
  */
 export const techStack: Tech[] = [
+  // Languages
   { name: "JavaScript", Icon: SiJavascript, color: "#F7DF1E" },
   { name: "TypeScript", Icon: SiTypescript, color: "#3178C6" },
   { name: "Python", Icon: SiPython, color: "#3776AB" },
-  { name: "React", Icon: SiReact, color: "#61DAFB" },
-  { name: "Node.js", Icon: SiNodedotjs, color: "#5FA04E" },
-  { name: "PostgreSQL", Icon: SiPostgresql, color: "#4169E1" },
-  { name: "Next.js", Icon: SiNextdotjs, color: "#ffffff" },
   { name: "C++", Icon: SiCplusplus, color: "#00599C" },
-  { name: "Docker", Icon: SiDocker, color: "#2496ED" },
-  { name: "Express", Icon: SiExpress, color: "#ffffff" },
-  { name: "MongoDB", Icon: SiMongodb, color: "#47A248" },
+
+  // Frontend
+  { name: "React", Icon: SiReact, color: "#61DAFB" },
+  { name: "Next.js", Icon: SiNextdotjs, color: "#ffffff" },
   { name: "Tailwind", Icon: SiTailwindcss, color: "#06B6D4" },
-  { name: "MySQL", Icon: SiMysql, color: "#4479A1" },
-  { name: "FastAPI", Icon: SiFastapi, color: "#009688" },
-  { name: "Prisma", Icon: SiPrisma, color: "#ffffff" },
-  { name: "Supabase", Icon: SiSupabase, color: "#3FCF8E" },
-  { name: "OpenAI", Icon: SiOpenai, color: "#ffffff" },
   { name: "Motion", Icon: SiFramer, color: "#ffffff" },
+
+  // Backend & APIs
+  { name: "Node.js", Icon: SiNodedotjs, color: "#5FA04E" },
+  { name: "Express", Icon: SiExpress, color: "#ffffff" },
+  { name: "FastAPI", Icon: SiFastapi, color: "#009688" },
+
+  // Databases & data layer
+  { name: "PostgreSQL", Icon: SiPostgresql, color: "#4169E1" },
+  { name: "MongoDB", Icon: SiMongodb, color: "#47A248" },
+  { name: "MySQL", Icon: SiMysql, color: "#4479A1" },
+  { name: "Supabase", Icon: SiSupabase, color: "#3FCF8E" },
+  { name: "Prisma", Icon: SiPrisma, color: "#ffffff" },
+
+  // Tooling & AI
+  { name: "Docker", Icon: SiDocker, color: "#2496ED" },
+  { name: "OpenAI", Icon: SiOpenai, color: "#ffffff" },
 
   // Kept only so project tags can resolve their icons — not shown in the list.
   { name: "Flask", Icon: SiFlask, color: "#ffffff", hidden: true },
