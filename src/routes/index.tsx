@@ -12,6 +12,7 @@ import { Section } from "@/components/home/Section";
 import { ProjectCard } from "@/components/home/ProjectCard";
 import { NowPlaying } from "@/components/home/NowPlaying";
 import { Experience } from "@/components/home/Experience";
+import { Footer } from "@/components/home/Footer";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -221,6 +222,8 @@ function Index() {
               ))}
             </div>
           </Section>
+
+          <Footer />
         </section>
       </div>
     </main>
