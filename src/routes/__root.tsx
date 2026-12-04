@@ -87,6 +87,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "Full-stack engineer who builds products from concept to launch.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "itsfaiz.me" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@faizjamadar18" },
     ],
