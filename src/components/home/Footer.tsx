@@ -24,7 +24,7 @@ export function Footer() {
   }, []);
 
   return (
-    <footer className="mt-14 text-xs leading-5 text-muted-foreground/80">
+    <footer className="mt-14 text-[13px] leading-5 text-muted-foreground/80">
       <div className="flex flex-row items-center justify-between gap-4">
         <div className="flex flex-col items-start text-left gap-0.5 shrink-0">
           <p className="tabular-nums">{time ? `${time} Pune, India` : "Pune, India"}</p>
