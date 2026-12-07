@@ -1,4 +1,14 @@
-import { AudioLines, Cable, Cpu, FileText, Mail, ScanEye, Terminal, Workflow } from "lucide-react";
+import {
+  AudioLines,
+  Cable,
+  CalendarClock,
+  Cpu,
+  FileText,
+  Mail,
+  ScanEye,
+  Terminal,
+  Workflow,
+} from "lucide-react";
 import {
   SiNextdotjs,
   SiTypescript,
@@ -302,6 +312,11 @@ export function iconColorForDark(color: string): string {
 export const resumeUrl = "/resume.pdf";
 
 export const socials: { label: string; href: string; Icon: IconType }[] = [
+  {
+    label: "Book a Meet",
+    href: "https://cal.com/faiz-jamadar/15min",
+    Icon: CalendarClock as unknown as IconType,
+  },
   { label: "GitHub", href: "https://github.com/faizjamadar18", Icon: SiGithub },
   {
     label: "Resume",
