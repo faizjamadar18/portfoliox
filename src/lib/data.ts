@@ -1,14 +1,4 @@
-import {
-  AudioLines,
-  Cable,
-  CalendarClock,
-  Cpu,
-  FileText,
-  Mail,
-  ScanEye,
-  Terminal,
-  Workflow,
-} from "lucide-react";
+import { AudioLines, Cable, Cpu, FileText, Mail, ScanEye, Terminal, Workflow } from "lucide-react";
 import {
   SiNextdotjs,
   SiTypescript,
@@ -49,6 +39,7 @@ import {
   SiNpm,
 } from "react-icons/si";
 import { FaAws, FaLinkedin, FaWindows } from "react-icons/fa";
+import { FaCalendarCheck } from "react-icons/fa6";
 import type { IconType } from "react-icons";
 
 import { ClaudeMark } from "@/components/icons/ClaudeMark";
@@ -312,11 +303,6 @@ export function iconColorForDark(color: string): string {
 export const resumeUrl = "/resume.pdf";
 
 export const socials: { label: string; href: string; Icon: IconType }[] = [
-  {
-    label: "Book a Meet",
-    href: "https://cal.com/faiz-jamadar/15min",
-    Icon: CalendarClock as unknown as IconType,
-  },
   { label: "GitHub", href: "https://github.com/faizjamadar18", Icon: SiGithub },
   {
     label: "Resume",
@@ -330,6 +316,8 @@ export const socials: { label: string; href: string; Icon: IconType }[] = [
   },
   { label: "Email", href: "mailto:faizjamadar18@gmail.com", Icon: Mail as unknown as IconType },
   { label: "Twitter", href: "https://x.com/faizjamadar18", Icon: SiX },
+  // Scheduling link (Cal.com), kept last so it reads as the row's closing CTA.
+  { label: "Talk", href: "https://cal.com/faiz-jamadar/15min", Icon: FaCalendarCheck },
 ];
 
 export const roles = ["Product Engineer", "Full Stack Developer", "Open Source Builder"];
