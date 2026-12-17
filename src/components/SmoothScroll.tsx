@@ -1,10 +1,9 @@
-import { useEffect, useRef } from "react";
-import { useLocation } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { useRouter } from "@tanstack/react-router";
 import Lenis from "lenis";
 
 export function SmoothScroll() {
-  const lenisRef = useRef<Lenis | null>(null);
-  const pathname = useLocation({ select: (loc) => loc.pathname });
+  const router = useRouter();
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -13,8 +12,9 @@ export function SmoothScroll() {
       smoothWheel: true,
       wheelMultiplier: 1.2,
       touchMultiplier: 2,
+      stopInertiaOnNavigate: true,
     });
-    lenisRef.current = lenis;
+
     let raf = 0;
     const tick = (time: number) => {
       lenis.raf(time);
@@ -30,26 +30,44 @@ export function SmoothScroll() {
     window.addEventListener("scroll-lock", lockScroll);
     window.addEventListener("scroll-unlock", unlockScroll);
 
+    const resetInertia = () => {
+      if (lenis.isStopped) return;
+      lenis.stop();
+      lenis.start();
+    };
+
+    // Stop any active Lenis inertia before a route transition so lenis.raf
+    // cannot overwrite window.scrollY back to the previous page's position.
+    const unsubBeforeLoad = router.subscribe("onBeforeLoad", ({ pathChanged }) => {
+      if (pathChanged) {
+        resetInertia();
+      }
+    });
+
+    // Sync Lenis immediately after TanStack Router's scrollRestoration runs
+    // in onRendered (top: 0 on forward links, restored position on Back/Forward).
+    let resizeRaf = 0;
+    const unsubRendered = router.subscribe("onRendered", ({ pathChanged }) => {
+      if (!pathChanged) return;
+      resetInertia();
+      lenis.scrollTo(window.scrollY, { immediate: true, force: true });
+      lenis.resize();
+      cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(() => {
+        lenis.resize();
+      });
+    });
+
     return () => {
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(resizeRaf);
+      unsubBeforeLoad();
+      unsubRendered();
       lenis.destroy();
-      lenisRef.current = null;
       window.removeEventListener("scroll-lock", lockScroll);
       window.removeEventListener("scroll-unlock", unlockScroll);
     };
-  }, []);
-
-  // Sync Lenis to the browser's restored scroll position on route transitions
-  // so scroll inertia from the previous route doesn't override scrollRestoration.
-  useEffect(() => {
-    const lenis = lenisRef.current;
-    if (!lenis) return;
-    const id = requestAnimationFrame(() => {
-      lenis.resize();
-      lenis.scrollTo(window.scrollY, { immediate: true });
-    });
-    return () => cancelAnimationFrame(id);
-  }, [pathname]);
+  }, [router]);
 
   return null;
 }
