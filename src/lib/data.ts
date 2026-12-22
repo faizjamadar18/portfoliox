@@ -37,6 +37,8 @@ import {
   SiNumpy,
   SiPandas,
   SiNpm,
+  SiTailwindcss,
+  SiVitest,
 } from "react-icons/si";
 import { FaAws, FaLinkedin, FaWindows } from "react-icons/fa";
 import { FaCalendarCheck } from "react-icons/fa6";
@@ -53,6 +55,7 @@ import attendx from "@/assets/Attendx.png";
 import quello from "@/assets/Quello.png";
 import modelsuite from "@/assets/modelsuite.png";
 import waitfeed from "@/assets/waitfeed.webp";
+import gather from "@/assets/gather.png";
 
 import qdrantIcon from "@/assets/icons/qdrant.svg";
 import convexIcon from "@/assets/icons/convex.svg";
@@ -172,6 +175,17 @@ export const projects: Project[] = [
     live: "https://connectifyx.vercel.app",
     video: "https://www.youtube.com/watch?v=sB_HajZ6AN0",
   },
+  {
+    id: "gather",
+    name: "Gather",
+    desc: "A full-stack event discovery and ticket booking platform with partial cancellations and atomic seat reservations.",
+    img: gather,
+    longDesc:
+      "A MERN event discovery and ticket booking platform supporting partial group cancellations, organizer listings, and atomic seat reservations.",
+    tags: ["React", "TypeScript", "Node.js", "Express", "MongoDB", "Tailwind CSS", "Vitest"],
+    github: "https://github.com/faizjamadar18/gather",
+    live: "https://gatherxyz.vercel.app/",
+  },
 ];
 
 export type Tech = {
@@ -255,6 +269,8 @@ const tagIcons: Record<string, Tech> = {
   jwt: { name: "JWT", Icon: SiJsonwebtokens, color: "#000000" },
   cli: { name: "CLI", Icon: Terminal as unknown as IconType, color: "#ffffff" },
   npm: { name: "npm", Icon: SiNpm, color: "#CB3837" },
+  "tailwind css": { name: "Tailwind CSS", Icon: SiTailwindcss, color: "#06B6D4" },
+  vitest: { name: "Vitest", Icon: SiVitest, color: "#6E9F18" },
   windows: { name: "Windows", Icon: FaWindows, color: "#0078D4" },
   "voice ai": { name: "Voice AI", Icon: AudioLines as unknown as IconType, color: "#ffffff" },
   "local llm": { name: "Local LLM", Icon: Cpu as unknown as IconType, color: "#ffffff" },
