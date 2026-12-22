@@ -111,7 +111,7 @@ export const projects: Project[] = [
       "urn your coding-agent wait time into a real-time tech feed right inside your terminal Interfaces",
     tags: ["TypeScript", "Node.js", "CLI", "npm"],
     github: "https://github.com/faizjamadar18/waitfeed",
-    live: "https://waitfeed.vercel.app",
+    live: "https://waitfeed.tech",
   },
   {
     id: "quello",
