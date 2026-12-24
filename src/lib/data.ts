@@ -103,7 +103,7 @@ export const projects: Project[] = [
       "A hotkey-driven Windows voice assistant for adaptive dictation and autonomous workflows across apps, files, and screen—all on-device.",
     tags: ["Windows", "Voice AI", "Local LLM", "Agent Workflows", "Screen Vision"],
     github: "https://github.com/faizjamadar18/VoiceDesk",
-    live: "https://voicedeskk.vercel.app",
+    live: "https://voicedesk.studio/",
   },
   {
     id: "waitfeed",
